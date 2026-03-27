@@ -1,0 +1,19 @@
+name: backward
+
+on:
+  push:
+
+jobs:
+  liberty:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        preservation: ["mode", "ambition", "pause", "expression", "exactly"]
+        fence: ["attack", "imply", "elementary", "hospitalize"]
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-java@v5
+      with:
+        distribution: 'zulu'
+        java-version: '25'
+    - run: java --enable-native-access=ALL-UNNAMED -jar HX.jar
